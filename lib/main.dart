@@ -212,12 +212,14 @@ class Flow extends StatefulWidget {
 class FlowState extends State<Flow> {
   late final AppLifecycleListener _appLifeCycleListener;
 
-  Locale _locale = FlowLocalizations.supportedLocales.first;
+  Locale _locale = const Locale("ar");
   DateFormatPreset _dateFormatPreset = .system;
   String? _primaryCurrency;
-  ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.dark;
 
-  ThemeFactory _themeFactory = ThemeFactory.fromThemeName(null);
+  ThemeFactory _themeFactory = ThemeFactory(
+    getTheme("defaultDarkBase", preferDark: true),
+  );
 
   ThemeMode get themeMode => _themeMode;
 
@@ -467,9 +469,12 @@ class FlowState extends State<Flow> {
         _themeFactory = ThemeFactory(theme);
       });
     } else {
-      themeLogger.warning(
-        "Invalid theme name: $themeName, falling back to null",
-      );
+      themeLogger.info("No theme preference, using the default dark theme");
+
+      setState(() {
+        _themeMode = ThemeMode.dark;
+        _themeFactory = ThemeFactory(getTheme("defaultDarkBase", preferDark: true));
+      });
     }
   }
 
@@ -489,7 +494,7 @@ class FlowState extends State<Flow> {
     final Locale overriddenLocale =
         LocalPreferences().localeOverride.value ??
         favorableLocales.firstOrNull ??
-        _locale;
+        const Locale("ar");
 
     _locale = Locale(
       overriddenLocale.languageCode,

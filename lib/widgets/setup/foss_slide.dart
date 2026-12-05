@@ -46,24 +46,6 @@ class FossSlide extends StatelessWidget {
                     style: context.textTheme.bodyLarge,
                   ),
                   const TextSpan(text: " "),
-                  TextSpan(
-                    text: String.fromCharCode(SimpleIcons.github.codePoint),
-                    style: TextStyle(
-                      fontFamily: SimpleIcons.github.fontFamily,
-                      package: SimpleIcons.github.fontPackage,
-                      height: 1.0,
-                      color: context.colorScheme.primary,
-                    ),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = (() => openUrl(flowGitHubRepoLink)),
-                  ),
-                  const TextSpan(text: " "),
-                  TextSpan(
-                    text: "setup.slides.foss.seeRepo".t(context),
-                    style: TextStyle(color: context.colorScheme.primary),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = (() => openUrl(flowGitHubRepoLink)),
-                  ),
                 ],
               ),
             ),

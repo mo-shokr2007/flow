@@ -213,7 +213,7 @@ class LocalPreferences {
             NumberFormat.currency(
               locale: Intl.defaultLocale ?? "en_US",
             ).currencyName ??
-            "USD";
+            "EGP";
       } else {
         primaryCurrencyName = firstAccountCurency;
       }

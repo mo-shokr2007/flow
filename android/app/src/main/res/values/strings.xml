@@ -2,17 +2,18 @@
 <!--
   Widget-picker labels and widget-side fallbacks.
 
-  The app itself localizes through Flutter, so these never appear inside Flow's
+  The app itself localizes through Flutter, so these never appear inside Masareef's
   UI. The widget process has no access to Flutter's translations, which is why
   the payload ships every user-visible string pre-localized — these are only
   used for the launcher's own chrome and for the moments where the payload is
   missing a label entirely.
 -->
 <resources>
-  <string name="budget_rollup_widget_label">Flow Budgets</string>
+  <string name="app_name">Masareef</string>
+  <string name="budget_rollup_widget_label">Masareef Budgets</string>
   <string name="budget_rollup_widget_description">Which budgets need attention, plus the one furthest along.</string>
 
-  <string name="budget_pinned_widget_label">Flow Budget</string>
+  <string name="budget_pinned_widget_label">Masareef Budget</string>
   <string name="budget_pinned_widget_description">One budget\'s progress, or whichever budget needs attention.</string>
 
   <!-- Configuration activity -->
@@ -50,8 +51,8 @@
   <string name="two_entry_widget_label">Two Buttons</string>
   <string name="two_entry_last_widget_label">Two Actions (Last)</string>
   <string name="four_entry_widget_label">Four Actions</string>
-  <string name="summary_widget_label">Flow Summary</string>
-  <string name="net_worth_widget_label">Flow Net Worth</string>
+  <string name="summary_widget_label">Masareef Summary</string>
+  <string name="net_worth_widget_label">Masareef Net Worth</string>
 
   <!-- Widget-picker descriptions (shown under the preview on Android 12+). -->
   <string name="two_entry_widget_description">Two quick buttons for new transactions.</string>

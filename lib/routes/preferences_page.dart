@@ -240,25 +240,6 @@ class PreferencesPageState extends State<PreferencesPage> {
               trailing: const LeChevron(),
             ),
             ListTile(
-              title: Text("Eny"),
-              subtitle: Text(
-                [
-                  "preferences.scan".t(context),
-                  "integrations.eny.connected#$enyConnected".t(context),
-                ].join(" · "),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              leading: const SizedBox(
-                width: 24.0,
-                height: 24.0,
-                child: AnimatedEnyLogo(),
-              ),
-              onTap: () =>
-                  _pushAndRefreshAfter("/preferences/integrations/eny"),
-              trailing: const LeChevron(),
-            ),
-            ListTile(
               title: Text("preferences.trashBin".t(context)),
               leading: const Icon(Symbols.delete_rounded),
               onTap: () => _pushAndRefreshAfter("/preferences/trashBin"),
@@ -314,7 +295,7 @@ class PreferencesPageState extends State<PreferencesPage> {
     try {
       Locale current =
           LocalPreferences().localeOverride.get() ??
-          FlowLocalizations.supportedLocales.first;
+          const Locale("ar");
 
       final selected = await showModalBottomSheet<Locale>(
         context: context,

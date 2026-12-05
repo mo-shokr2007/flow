@@ -107,27 +107,6 @@ class ActionableNotificationsService {
       return;
     }
 
-    try {
-      final DateTime? lastStarOnGitHubShowedAt = TransitiveLocalPreferences()
-          .lastStarOnGitHubShowedAt
-          .get();
-
-      if (shouldExecuteScheduledTask(
-        Duration(days: 120),
-        lastStarOnGitHubShowedAt,
-      )) {
-        add(StarOnGitHub());
-        await TransitiveLocalPreferences().lastStarOnGitHubShowedAt.set(
-          Moment.now(),
-        );
-      }
-    } catch (e) {
-      _log.warning(
-        "Failed to evaluate StarOnGitHub actionable notification",
-        e,
-      );
-    }
-
     if (_notifications.value.isNotEmpty) {
       return;
     }

@@ -175,7 +175,7 @@ class _SetupCurrencyPageState extends State<SetupCurrencyPage> {
       _log.fine("Couldn't detect currency for ${Platform.localeName}", e);
     }
 
-    return null;
+    return "EGP";
   }
 
   void save() async {

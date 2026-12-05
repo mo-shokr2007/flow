@@ -41,67 +41,6 @@ class SupportPage extends StatelessWidget {
             children: [
               Text("support.description".t(context)),
               const SizedBox(height: 16.0),
-              if (Platform.isIOS) ...[
-                const TipCard(),
-                const SizedBox(height: 16.0),
-              ] else if (!Platform.isMacOS) ...[
-                ActionCard(
-                  title: "support.donateDeveloper".t(context),
-                  subtitle: "support.donateDeveloper.description".t(context),
-                  icon: FlowIconData.icon(Symbols.favorite_rounded),
-                  trailing: Button(
-                    backgroundColor: context.colorScheme.surface,
-                    trailing: const Icon(Symbols.chevron_right_rounded),
-                    child: Expanded(
-                      child: Text("support.donateDeveloper.action".t(context)),
-                    ),
-                    onTap: () => openUrl(maintainerKoFiLink),
-                  ),
-                ),
-                const SizedBox(height: 16.0),
-              ],
-              if (supportsReview)
-                ActionCard(
-                  title: "support.leaveAReview".t(context),
-                  subtitle: "support.leaveAReview.description".t(
-                    context,
-                    Platform.isAndroid ? "Google Play" : "App Store",
-                  ),
-                  icon: FlowIconData.icon(Symbols.rate_review_rounded),
-                  trailing: Button(
-                    backgroundColor: context.colorScheme.surface,
-                    trailing: const Icon(Symbols.chevron_right_rounded),
-                    child: Expanded(
-                      child: Text("support.leaveAReview.action".t(context)),
-                    ),
-                    onTap: () => requestReview(),
-                  ),
-                ),
-              const SizedBox(height: 16.0),
-              ActionCard(
-                title: "support.starOnGitHub".t(context),
-                subtitle: "support.starOnGitHub.description".t(context),
-                icon: FlowIconData.icon(Symbols.star_rounded),
-                trailing: Button(
-                  backgroundColor: context.colorScheme.surface,
-                  trailing: const Icon(Symbols.chevron_right_rounded),
-                  child: Expanded(child: Text("visitGitHubRepo".t(context))),
-                  onTap: () => openUrl(flowGitHubRepoLink),
-                ),
-              ),
-              const SizedBox(height: 16.0),
-              ActionCard(
-                title: "support.contribute".t(context),
-                subtitle: "support.contribute.description".t(context),
-                icon: FlowIconData.icon(Symbols.code_rounded),
-                trailing: Button(
-                  backgroundColor: context.colorScheme.surface,
-                  trailing: const Icon(Symbols.chevron_right_rounded),
-                  child: Expanded(child: Text("visitGitHubRepo".t(context))),
-                  onTap: () => openUrl(flowGitHubRepoLink),
-                ),
-              ),
-              const SizedBox(height: 16.0),
             ],
           ),
         ),
