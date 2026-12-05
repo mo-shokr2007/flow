@@ -90,8 +90,10 @@ class _BudgetPageState extends State<BudgetPage> {
       // Show the period the budget is tracking right now, not its anchor — for
       // a renewing budget those diverge as soon as the first period rolls over,
       // and "July 2026" on an August budget reads as a bug.
+      // New budgets start on the current week: the app's main budget is a
+      // weekly allowance, which renews on its own.
       _timeRange = _currentlyEditing == null
-          ? MonthTimeRange.fromDateTime(DateTime.now())
+          ? LocalWeekTimeRange(DateTime.now())
           : BudgetService().currentPeriod(_currentlyEditing!);
       _renewAutomatically = _currentlyEditing?.renewAutomatically ?? true;
       _categories = _currentlyEditing?.categories.toList() ?? [];

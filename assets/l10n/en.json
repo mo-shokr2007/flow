@@ -1041,5 +1041,8 @@
   "transactions.query.filter.transactionType": "Type",
   "transactions.query.noResult": "No transactions to show",
   "transactions.query.noResult.description": "Try updating the filters",
-  "visitGitHubRepo": "Visit repo on GitHub"
+  "visitGitHubRepo": "Visit repo on GitHub",
+  "setup.categories.preset.booksPrinting": "Books & printing",
+  "setup.categories.preset.lectureCosts": "Lecture costs",
+  "budget.alert.pace": "{name}: at this pace it runs out before the period ends"
 }

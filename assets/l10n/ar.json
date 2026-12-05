@@ -1063,5 +1063,8 @@
   "transactions.query.filter.transactionType": "النوع",
   "transactions.query.noResult": "لا توجد معاملات للعرض",
   "transactions.query.noResult.description": "حاول تحديث الفلاتر",
-  "visitGitHubRepo": "زيارة المستودع على جيثب"
+  "visitGitHubRepo": "زيارة المستودع على جيثب",
+  "setup.categories.preset.booksPrinting": "الكتب والطباعة",
+  "setup.categories.preset.lectureCosts": "مصاريف المحاضرات",
+  "budget.alert.pace": "{name}: بهذه الوتيرة ستنفد قبل نهاية الفترة"
 }

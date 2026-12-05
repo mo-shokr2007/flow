@@ -170,7 +170,13 @@ class BudgetProgress {
 
   /// True when the budget warrants a nudge: at/over the warning threshold in
   /// its live period.
-  bool get needsAttention => isCurrent && status != BudgetStatus.healthy;
+  /// True when the budget deserves a nudge: over, past the warning threshold,
+  /// or still healthy but on a pace that will run it out before the period
+  /// ends. The last case is what warns before the money is gone, not after.
+  bool get needsAttention =>
+      isCurrent &&
+      (status != BudgetStatus.healthy ||
+          primaryInsight == BudgetInsightType.overpacing);
 
   /// The single most relevant rule-based takeaway.
   BudgetInsightType get primaryInsight {

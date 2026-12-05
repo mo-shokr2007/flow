@@ -11,6 +11,21 @@ List<Category> getCategoryPresets() {
       iconCode: const IconFlowIcon(Symbols.restaurant_rounded).toString(),
     ),
     Category.preset(
+      uuid: "1a67735a-561a-48c0-bf86-f19dab4b95b5",
+      name: "setup.categories.preset.transport".tr(),
+      iconCode: const IconFlowIcon(Symbols.train_rounded).toString(),
+    ),
+    Category.preset(
+      uuid: "8d1f6c2a-4b7e-4d95-9f3a-1c6e2b8a5d71",
+      name: "setup.categories.preset.booksPrinting".tr(),
+      iconCode: const IconFlowIcon(Symbols.menu_book_rounded).toString(),
+    ),
+    Category.preset(
+      uuid: "3c9b7e14-6a2d-4f80-b5d1-7e4a9c0f2b63",
+      name: "setup.categories.preset.lectureCosts".tr(),
+      iconCode: const IconFlowIcon(Symbols.receipt_long_rounded).toString(),
+    ),
+    Category.preset(
       uuid: "9ee43092-34bb-4647-ba43-59b23ba69afe",
       name: "setup.categories.preset.groceries".tr(),
       iconCode: const IconFlowIcon(Symbols.grocery_rounded).toString(),
@@ -31,11 +46,6 @@ List<Category> getCategoryPresets() {
       iconCode: const IconFlowIcon(
         Symbols.health_and_safety_rounded,
       ).toString(),
-    ),
-    Category.preset(
-      uuid: "1a67735a-561a-48c0-bf86-f19dab4b95b5",
-      name: "setup.categories.preset.transport".tr(),
-      iconCode: const IconFlowIcon(Symbols.train_rounded).toString(),
     ),
     Category.preset(
       uuid: "92e5e684-0bbf-4456-b731-2ad945d5773b",
