@@ -5,7 +5,7 @@ import "package:logging/logging.dart";
 
 final Logger _log = Logger("SecureWindow");
 
-const MethodChannel _channel = MethodChannel("mn.flow.flow/window");
+const MethodChannel _channel = MethodChannel("com.moshokr.masareef/window");
 
 /// Toggles `FLAG_SECURE`, which hides the app from screenshots and the
 /// recents screen. No-op on other platforms.

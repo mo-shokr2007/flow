@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import es.antonborri.home_widget.HomeWidgetGlanceState
 import es.antonborri.home_widget.HomeWidgetGlanceStateDefinition
@@ -18,18 +18,19 @@ import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Row
+import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.preview.ExperimentalGlancePreviewApi
 import androidx.glance.preview.Preview
 import androidx.glance.state.GlanceStateDefinition
-import mn.flow.flow.FlowWidgetUtils
+import com.moshokr.masareef.FlowWidgetUtils
 
-class TwoEntryLast : GlanceAppWidget() {
+class FourEntry : GlanceAppWidget() {
   override val sizeMode = SizeMode.Exact
 
   // Picker preview (Android 15+): the real content on sample data.
-  override val previewSizeMode = SizeMode.Responsive(WidgetPreviews.sizes2x1)
+  override val previewSizeMode = SizeMode.Responsive(WidgetPreviews.sizes2x2)
 
   override suspend fun providePreview(context: Context, widgetCategory: Int) {
     provideContent {
@@ -50,26 +51,40 @@ class TwoEntryLast : GlanceAppWidget() {
     }
   }
 }
-
 @OptIn(ExperimentalGlancePreviewApi::class)
 @Composable
 @Preview(widthDp = 100, heightDp = 50)
 private fun Content(context: Context, currentState: HomeWidgetGlanceState) {
-  val buttonOrder = FlowWidgetUtils.getButtonOrder(currentState.preferences).takeLast(2)
+  val buttonOrder = FlowWidgetUtils.getButtonOrder(currentState.preferences)
 
   val size = LocalSize.current
   val buttonSize = min((size.width / 2 - 24.dp), (size.height - 16.dp))
+
+  val firstRowItemCount = if(buttonOrder.size > 3) 2 else 1
+
+  val firstRow = buttonOrder.subList(0, firstRowItemCount)
+  val secondRow = buttonOrder.subList(firstRowItemCount, buttonOrder.size)
 
   Box(
     modifier = GlanceModifier.background(GlanceTheme.colors.widgetBackground).fillMaxSize(),
     contentAlignment = Alignment.Center
   ) {
-    Row(
-      modifier = GlanceModifier.padding(8.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      buttonOrder.forEachIndexed { index, operation ->
-        FlowWidgetUtils.EntryButton(context, operation = operation, size = size, buttonSize = buttonSize, padEnd = index == 0)
+    Column() {
+      Row(
+        modifier = GlanceModifier.padding(8.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        firstRow.forEachIndexed { index, operation ->
+          FlowWidgetUtils.EntryButton(context, operation = operation, size = size, buttonSize = buttonSize, padEnd = index == 0 && firstRow.size > 1, pill = firstRow.size == 1)
+        }
+      }
+      Row(
+        modifier = GlanceModifier.padding(8.dp, top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        secondRow.forEachIndexed { index, operation ->
+          FlowWidgetUtils.EntryButton(context, operation = operation, size = size, buttonSize = buttonSize, padEnd = index == 0)
+        }
       }
     }
   }

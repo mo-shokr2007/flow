@@ -74,7 +74,7 @@ class WidgetSummarySync {
         name: "FlowSummaryWidget",
         iOSName: "FlowSummaryWidget",
         androidName: "SummaryReceiver",
-        qualifiedAndroidName: "mn.flow.flow.glance.SummaryReceiver",
+        qualifiedAndroidName: "com.moshokr.masareef.glance.SummaryReceiver",
       );
 
       _log.finest("Synced summary widget");

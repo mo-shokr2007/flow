@@ -4,6 +4,6 @@
   android:minWidth="250dp"
   android:minHeight="110dp"
   android:resizeMode="horizontal|vertical"
-  android:configure="mn.flow.flow.glance.BudgetRollupConfigActivity"
+  android:configure="com.moshokr.masareef.glance.BudgetRollupConfigActivity"
   android:initialLayout="@layout/glance_default_loading_layout">
 </appwidget-provider>

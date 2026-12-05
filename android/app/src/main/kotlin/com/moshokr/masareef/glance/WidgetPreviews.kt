@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.reflect.KClass
-import mn.flow.flow.R
+import com.moshokr.masareef.R
 
 /**
  * Generated widget-picker previews (Android 15+).

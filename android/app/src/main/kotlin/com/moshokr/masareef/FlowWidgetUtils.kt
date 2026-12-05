@@ -1,4 +1,4 @@
-package mn.flow.flow
+package com.moshokr.masareef
 
 import android.content.Context
 import android.content.Intent

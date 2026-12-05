@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import es.antonborri.home_widget.HomeWidgetGlanceState
 import es.antonborri.home_widget.HomeWidgetGlanceStateDefinition
@@ -40,8 +40,8 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import mn.flow.flow.MainActivity
-import mn.flow.flow.R
+import com.moshokr.masareef.MainActivity
+import com.moshokr.masareef.R
 
 class Summary : GlanceAppWidget() {
   override val sizeMode = SizeMode.Exact

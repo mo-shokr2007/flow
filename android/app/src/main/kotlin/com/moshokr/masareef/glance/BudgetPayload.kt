@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import org.json.JSONArray
 import org.json.JSONObject

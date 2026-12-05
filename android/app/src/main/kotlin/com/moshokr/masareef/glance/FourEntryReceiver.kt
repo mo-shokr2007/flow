@@ -1,8 +1,8 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import mn.flow.flow.glance.FourEntry
+import com.moshokr.masareef.glance.FourEntry
 
 class FourEntryReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = FourEntry()

@@ -115,7 +115,7 @@ class NetWorthWidgetSync {
         name: "FlowNetWorthWidget",
         iOSName: "FlowNetWorthWidget",
         androidName: "NetWorthReceiver",
-        qualifiedAndroidName: "mn.flow.flow.glance.NetWorthReceiver",
+        qualifiedAndroidName: "com.moshokr.masareef.glance.NetWorthReceiver",
       );
 
       _log.finest(

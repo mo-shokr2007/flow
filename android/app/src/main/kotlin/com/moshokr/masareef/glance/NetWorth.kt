@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import android.content.Context
 import android.content.Intent
@@ -48,8 +48,8 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import es.antonborri.home_widget.HomeWidgetGlanceState
 import es.antonborri.home_widget.HomeWidgetGlanceStateDefinition
-import mn.flow.flow.MainActivity
-import mn.flow.flow.R
+import com.moshokr.masareef.MainActivity
+import com.moshokr.masareef.R
 
 /**
  * Net worth today, the change over the last 30 days, and a sparkline of those

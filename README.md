@@ -1,3 +1,8 @@
+> **مصاريفي (Masareef)** is a personal fork of [Flow](https://github.com/flow-mn/flow), tuned for Arabic-first student budgeting (Arabic RTL, EGP, dark glass theme, weekly allowance).
+>
+> Original code and design © sadespresso and the Flow contributors. This fork stays under the GNU General Public License v3.0 (see [LICENSE](LICENSE)) and keeps every original copyright notice.
+> The exact source of any build is this repository at the commit recorded in that build's release notes.
+
 # ![Flow logo](logo@32.png) Flow
 
 [![Buy me a coffee](https://img.shields.io/badge/buy_me_a_coffee-sadespresso-f5ccff?logo=buy-me-a-coffee&logoColor=white&style=for-the-badge)](https://buymeacoffee.com/sadespresso)

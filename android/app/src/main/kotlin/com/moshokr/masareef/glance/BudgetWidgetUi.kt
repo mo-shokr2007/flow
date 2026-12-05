@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import android.content.Context
 import android.content.Intent
@@ -29,7 +29,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import mn.flow.flow.R
+import com.moshokr.masareef.R
 
 /**
  * Pieces shared by the roll-up and pinned budget widgets.

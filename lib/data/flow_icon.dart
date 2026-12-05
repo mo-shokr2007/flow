@@ -162,7 +162,7 @@ class SimpleIconFlowIcon extends FlowIconData {
 class ImageFlowIcon extends FlowIconData {
   /// Ideally, image is stored in data direcotry of the app.
   ///
-  /// i.e., `~/.local/share/mn.flow.flow/` for Linux-based systems
+  /// i.e., `~/.local/share/com.moshokr.masareef/` for Linux-based systems
   final String imagePath;
 
   const ImageFlowIcon(this.imagePath);

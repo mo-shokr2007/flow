@@ -408,18 +408,18 @@ class UserPreferencesService {
           name: "FlowTwoEntryWidget",
           iOSName: "FlowTwoEntryWidget",
           androidName: "TwoEntryReceiver",
-          qualifiedAndroidName: "mn.flow.flow.glance.TwoEntryReceiver",
+          qualifiedAndroidName: "com.moshokr.masareef.glance.TwoEntryReceiver",
         ),
         HomeWidget.updateWidget(
           name: "FlowTwoEntryLastWidget",
           androidName: "TwoEntryLastReceiver",
-          qualifiedAndroidName: "mn.flow.flow.glance.TwoEntryLastReceiver",
+          qualifiedAndroidName: "com.moshokr.masareef.glance.TwoEntryLastReceiver",
         ),
         HomeWidget.updateWidget(
           name: "FlowFourEntryWidget",
           iOSName: "FlowFourEntryWidget",
           androidName: "FourEntryReceiver",
-          qualifiedAndroidName: "mn.flow.flow.glance.FourEntryReceiver",
+          qualifiedAndroidName: "com.moshokr.masareef.glance.FourEntryReceiver",
         ),
       ]);
       _log.finest("Updated widgets button order to: $value");

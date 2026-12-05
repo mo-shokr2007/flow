@@ -119,13 +119,13 @@ class BudgetWidgetSync {
         name: "FlowBudgetRollupWidget",
         iOSName: "FlowBudgetRollupWidget",
         androidName: "BudgetRollupReceiver",
-        qualifiedAndroidName: "mn.flow.flow.glance.BudgetRollupReceiver",
+        qualifiedAndroidName: "com.moshokr.masareef.glance.BudgetRollupReceiver",
       );
       await HomeWidget.updateWidget(
         name: "FlowBudgetPinnedWidget",
         iOSName: "FlowBudgetPinnedWidget",
         androidName: "BudgetPinnedReceiver",
-        qualifiedAndroidName: "mn.flow.flow.glance.BudgetPinnedReceiver",
+        qualifiedAndroidName: "com.moshokr.masareef.glance.BudgetPinnedReceiver",
       );
 
       _log.finest(

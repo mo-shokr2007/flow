@@ -29,9 +29,9 @@ const String appleAppStoreId = "6477741670";
 ///
 /// These must match the products configured in App Store Connect exactly.
 /// Tips unlock nothing — they exist purely to support development. iOS only.
-const String tipSmallProductId = "mn.flow.flow.tip.small";
-const String tipMediumProductId = "mn.flow.flow.tip.medium";
-const String tipLargeProductId = "mn.flow.flow.tip.large";
+const String tipSmallProductId = "com.moshokr.masareef.tip.small";
+const String tipMediumProductId = "com.moshokr.masareef.tip.medium";
+const String tipLargeProductId = "com.moshokr.masareef.tip.large";
 
 const Set<String> tipProductIds = {
   tipSmallProductId,
@@ -48,4 +48,4 @@ const LatLng sukhbaatarSquareCenter = LatLng(
   sukhbaatarSquareCenterLong,
 );
 
-const String iOSAppGroupId = "group.mn.flow.flow";
+const String iOSAppGroupId = "group.com.moshokr.masareef";

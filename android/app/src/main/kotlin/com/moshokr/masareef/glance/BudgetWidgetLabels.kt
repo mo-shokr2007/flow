@@ -1,7 +1,7 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import android.content.Context
-import mn.flow.flow.R
+import com.moshokr.masareef.R
 
 /**
  * Fallbacks for every label the payload is allowed to omit.

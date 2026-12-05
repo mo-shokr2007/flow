@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-  namespace = "mn.flow.flow"
+  namespace = "com.moshokr.masareef"
   compileSdk = 36
   ndkVersion = "28.2.13676358"
 
@@ -29,7 +29,7 @@ android {
   }
 
   defaultConfig {
-    applicationId = "mn.flow.flow"
+    applicationId = "com.moshokr.masareef"
     minSdk = flutter.minSdkVersion
     targetSdk = 36
     versionCode = flutter.versionCode

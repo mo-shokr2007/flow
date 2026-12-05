@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import android.content.Context
 
@@ -11,7 +11,7 @@ import android.content.Context
  * be able to track different budgets, so the key has to be the widget instance.
  */
 object BudgetWidgetConfigStore {
-  private const val PREFS = "mn.flow.flow.budget_widgets"
+  private const val PREFS = "com.moshokr.masareef.budget_widgets"
   private const val KEY_HIDE_AMOUNTS = "hideAmounts_"
   private const val KEY_BUDGET_UUID = "budgetUuid_"
 

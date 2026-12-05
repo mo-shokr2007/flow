@@ -1,4 +1,4 @@
-package mn.flow.flow.glance
+package com.moshokr.masareef.glance
 
 import android.app.Activity
 import android.appwidget.AppWidgetManager
@@ -18,7 +18,7 @@ import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import es.antonborri.home_widget.HomeWidgetPlugin
-import mn.flow.flow.R
+import com.moshokr.masareef.R
 
 /**
  * Widget configuration screen, shown by the launcher when a budget widget is

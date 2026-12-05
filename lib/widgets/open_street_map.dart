@@ -36,7 +36,7 @@ class OpenStreetMap extends StatelessWidget {
           urlTemplate: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
           fallbackUrl:
               "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-          userAgentPackageName: "mn.flow.flow",
+          userAgentPackageName: "com.moshokr.masareef",
         ),
         MarkerLayer(
           markers: [

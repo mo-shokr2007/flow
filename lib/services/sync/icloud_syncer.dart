@@ -21,7 +21,7 @@ final Logger _log = Logger("ICloudSyncer");
 class ICloudSyncer implements Syncer {
   static ICloudSyncer? _instance;
 
-  static const String containerId = "iCloud.mn.flow.flow";
+  static const String containerId = "iCloud.com.moshokr.masareef";
 
   static bool get supported => Platform.isIOS || Platform.isMacOS;
 
