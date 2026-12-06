@@ -298,7 +298,7 @@ Future<Uint8List> generatePDFContent({
           decoration: pw.BoxDecoration(
             border: pw.Border(
               top: pw.BorderSide(
-                color: PdfColor.fromInt(0xFFF5CCFF),
+                color: PdfColor.fromInt(0xFFF3C97D),
                 width: 16.0,
               ),
             ),

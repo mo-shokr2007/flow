@@ -1,13 +1,6 @@
-import "package:flow/constants.dart";
-import "package:flow/data/flow_icon.dart";
 import "package:flow/l10n/extensions.dart";
 import "package:flow/theme/theme.dart";
-import "package:flow/utils/utils.dart";
-import "package:flow/widgets/general/flow_icon.dart";
-import "package:flutter/gestures.dart";
 import "package:flutter/material.dart";
-import "package:material_symbols_icons_flow/symbols.dart";
-import "package:simple_icons_flow/simple_icons_flow.dart";
 
 class FossSlide extends StatelessWidget {
   const FossSlide({super.key});
@@ -23,10 +16,11 @@ class FossSlide extends StatelessWidget {
           children: [
             const Spacer(),
             Center(
-              child: FlowIcon(
-                FlowIconData.icon(Symbols.globe_rounded),
-                size: 160.0,
-                plated: true,
+              child: Image.asset(
+                "assets/images/masareef_open.png",
+                width: 200.0,
+                height: 200.0,
+                fit: BoxFit.contain,
               ),
             ),
             const Spacer(),

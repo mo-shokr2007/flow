@@ -7,6 +7,7 @@ import "package:flow/theme/color_themes/catppuccin/mocha.dart";
 import "package:flow/theme/color_themes/flow/flow_darks.dart";
 import "package:flow/theme/color_themes/flow/flow_lights.dart";
 import "package:flow/theme/color_themes/flow/flow_oleds.dart";
+import "package:flow/theme/color_themes/masareef.dart";
 import "package:flow/theme/color_themes/monochrome.dart";
 import "package:flow/theme/color_themes/palenight.dart";
 import "package:flow/theme/flow_color_scheme.dart";
@@ -19,6 +20,7 @@ export "catppuccin/mocha.dart";
 export "flow/flow_darks.dart";
 export "flow/flow_lights.dart";
 export "flow/flow_oleds.dart";
+export "masareef.dart";
 export "palenight.dart";
 export "monochrome.dart";
 
@@ -28,6 +30,7 @@ final Map<String, FlowColorScheme> standaloneThemes = {
 };
 
 final Map<String, List<FlowThemeGroup>> groups = {
+  "Masareef": [masareefDarks],
   "Flow": [flowLights, flowDarks, flowOleds],
   "Catppuccin": [catppuccinFrappe, catppuccinMacchiato, catppuccinMocha],
 };
@@ -75,7 +78,7 @@ FlowColorScheme getTheme(String? themeName, {bool preferDark = false}) {
 
   if (scheme == null) {
     themeLogger.warning("Unknown theme: $themeName", StackTrace.current);
-    return preferDark ? flowDarks.schemes.first : flowDarks.schemes.first;
+    return masareefGold;
   }
 
   return scheme;
