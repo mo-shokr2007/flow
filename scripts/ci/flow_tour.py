@@ -156,8 +156,18 @@ def step(name, fill="Masareef"):
 SETUP_HINT = r"(لنبدأ|بدء جديد|إعداد|Welcome|Get started|Start fresh|Next|التالي)"
 
 
+def wait_for_setup(seconds=36):
+    for _ in range(max(1, seconds // 3)):
+        if on_setup(nodes(dump())):
+            return True
+        time.sleep(3)
+    return False
+
+
 def open_setup():
     """Drive the app to the first-run setup flow even if it landed on home."""
+    sh("adb", "shell", "am", "force-stop", "com.moshokr.masareef")
+    time.sleep(2.0)
     sh(
         "adb",
         "shell",
@@ -170,7 +180,8 @@ def open_setup():
         "-n",
         "com.moshokr.masareef/.MainActivity",
     )
-    time.sleep(3.0)
+    time.sleep(5.0)
+    return wait_for_setup()
 
 
 def on_setup(items):
@@ -186,7 +197,8 @@ def main(argv):
     items = nodes(dump())
     if not on_setup(items):
         print("not on the setup flow; opening it via the flow-mn://setup link")
-        open_setup()
+        ok = open_setup()
+        print(f"setup flow reached: {ok}")
         items = nodes(dump())
         if not on_setup(items):
             print("still not on the setup flow; labels follow")
