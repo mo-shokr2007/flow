@@ -117,7 +117,7 @@ def dismiss_anr(items):
     return False
 
 
-def step(name, fill="Masareef"):, fill="Masareef"):
+def step(name, fill="Masareef"):
     root = dump()
     items = nodes(root)
     if dismiss_anr(items):
