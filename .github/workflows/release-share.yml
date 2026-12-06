@@ -82,13 +82,15 @@ jobs:
           script: |
             set -x
             adb root || true
-            sleep 5
+            sleep 3
             adb shell setprop persist.sys.locale ar-EG
             adb shell setprop persist.sys.language ar
             adb shell setprop persist.sys.country EG
-            adb shell stop
-            adb shell start
-            timeout 240 sh -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done'
+            adb reboot
+            sleep 10
+            adb wait-for-device
+            timeout 300 sh -c 'until adb shell service check package 2>/dev/null | grep -q "found"; do sleep 5; done'
+            sleep 10
             adb shell getprop persist.sys.locale || true
             adb install -r apk/masareef-universal.apk
             adb shell pm list packages | grep masareef
