@@ -94,6 +94,7 @@ jobs:
             adb shell getprop persist.sys.locale || true
             adb install -r apk/masareef-universal.apk
             adb shell pm list packages | grep masareef
+            adb shell pm clear com.moshokr.masareef || true
             adb shell am start -W -n com.moshokr.masareef/.MainActivity || true
             sleep 30
             adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true

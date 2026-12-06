@@ -134,11 +134,46 @@ def step(name, fill="Masareef"):
     return True
 
 
+SETUP_HINT = r"(لنبدأ|بدء جديد|إعداد|Welcome|Get started|Start fresh|Next|التالي)"
+
+
+def open_setup():
+    """Drive the app to the first-run setup flow even if it landed on home."""
+    sh(
+        "adb",
+        "shell",
+        "am",
+        "start",
+        "-a",
+        "android.intent.action.VIEW",
+        "-d",
+        "flow-mn://setup",
+        "-n",
+        "com.moshokr.masareef/.MainActivity",
+    )
+    time.sleep(3.0)
+
+
+def on_setup(items):
+    return bool(matches(items, SETUP_HINT))
+
+
 def main(argv):
     mode = argv[1] if len(argv) > 1 else "tour"
     if mode != "tour":
         print(f"unknown mode {mode}", file=sys.stderr)
         return 2
+
+    items = nodes(dump())
+    if not on_setup(items):
+        print("not on the setup flow; opening it via the flow-mn://setup link")
+        open_setup()
+        items = nodes(dump())
+        if not on_setup(items):
+            print("still not on the setup flow; labels follow")
+            for item in items:
+                if label_of(item):
+                    print(f"  {label_of(item)!r}")
 
     for index in range(1, 26):
         if not step(f"tour-{index:02d}"):
