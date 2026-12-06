@@ -36,7 +36,7 @@ jobs:
           EOF
       - run: flutter pub get
       - name: Build signed release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-tree-shake-icons
       - name: Artifact facts
         run: |
           ls -la build/app/outputs/flutter-apk/
