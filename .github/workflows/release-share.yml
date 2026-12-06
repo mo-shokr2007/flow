@@ -72,19 +72,16 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -prop persist.sys.locale=ar-EG -prop persist.sys.language=ar -prop persist.sys.country=EG
           script: |
             set -x
             adb install -r apk/app-release.apk
             adb shell pm list packages | grep masareef
+            adb shell getprop persist.sys.locale || true
             adb shell am start -W -n com.moshokr.masareef/.MainActivity || true
-            sleep 25
-            python3 scripts/ci/android_ui.py shot shot-01-launch
-            python3 scripts/ci/android_ui.py texts
-            python3 scripts/ci/android_ui.py walk
-            python3 scripts/ci/android_ui.py shot shot-99-after-walk
-            adb shell uiautomator dump /sdcard/ui.xml || true
-            adb pull /sdcard/ui.xml ui-final.xml || true
+            sleep 30
+            adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true
+            python3 scripts/ci/flow_tour.py tour
             adb logcat -d > logcat.txt || true
             grep -iE "FATAL EXCEPTION|AndroidRuntime" logcat.txt | head -40 || echo "no fatal exception"
       - uses: actions/upload-artifact@v4
@@ -93,7 +90,10 @@ jobs:
           name: emulator-screens
           path: |
             shot-*.png
-            walk-*.png
+            tour-*.png
+            budget-*.png
+            add-*.png
+            texts-*.txt
             ui-final.xml
       - uses: actions/upload-artifact@v4
         if: always()
