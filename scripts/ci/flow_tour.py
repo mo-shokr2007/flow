@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Scripted UIAutomator tour of Masareef for CI smoke tests.
 
-Walks the first-run setup, then tries to reach the budget screen and the
-add-transaction category list, saving a screenshot and a text dump at every
-step so the run leaves evidence even when the app changes.
+Walks the first-run setup (Arabic), then tries to open the budget screen and
+the add-transaction sheet, saving a screenshot and a text dump at every step
+so the run leaves evidence even when the app changes.
 """
 
 import re
@@ -13,13 +13,15 @@ import time
 import xml.etree.ElementTree as ET
 
 ADVANCE = (
-    r"^(التالي|متابعة|تم|إبدأ|ابدأ|تخطي|حسناً|حسنا|موافق|حفظ|إنشاء|اختيار الكل|"
-    r"الكل|Get started|Next|Continue|Done|Skip|OK|Got it|Save|Create|Start|"
-    r"Select all|Allow)"
+    r"^(التالي|متابعة|تم|إبدأ|ابدأ|ابدأ الآن|ابدأ الان|بدء جديد|تخطي|حسناً|حسنا|موافق|"
+    r"حفظ|إنشاء|اختيار الكل|الكل|إضافة حساب جديد|أضف حساب|"
+    r"Start fresh|Get started|Let's start|Next|Continue|Done|Skip|OK|Got it|"
+    r"Save|Create|Start|Select all|Allow|Add account)"
 )
 BUDGET = r"(الميزانية|الميزانيات|Budget)"
 ADD = r"^(إضافة|أضف|إضافة معاملة|معاملة جديدة|Add|New transaction|Add transaction)$"
-TEXTLESS_SKIP = r"^(تخطي|Skip|لاحقًا|Later)$"
+EGP = r"(EGP|جنيه مصري|جنيه|Egyptian pound)"
+SKIP = r"^(تخطي|Skip|لاحقًا|Later)$"
 
 
 def sh(*args, binary=False):
@@ -80,11 +82,6 @@ def texts(name, root):
             value = label_of(item)
             if value:
                 handle.write(f"{value}\n")
-        handle.write("---\n")
-        for item in nodes(root):
-            value = label_of(item)
-            if value:
-                handle.write(f"{value!r} {item[3]}\n")
 
 
 def matches(items, pattern):
@@ -104,28 +101,37 @@ def fill_text_fields(items, value):
     return filled
 
 
-def step(name, advance=ADVANCE, prefer_last=True, fill=None):
-    """Screenshot + dump the current screen, then tap one advance control."""
+def step(name, fill="Masareef"):
     root = dump()
     shot(name)
     texts(name, root)
     items = nodes(root)
+
+    currency = matches(items, EGP)
+    if currency:
+        print(f"{name}: selecting currency {label_of(currency[0])!r}")
+        tap(currency[0])
+        time.sleep(2.0)
+        items = nodes(dump())
+
     if fill:
-        fill_text_fields(items, fill)
-        root = dump()
-        items = nodes(root)
-    candidates = matches(items, advance)
+        if fill_text_fields(items, fill):
+            time.sleep(1.0)
+            items = nodes(dump())
+
+    candidates = matches(items, ADVANCE)
     if not candidates:
         print(f"{name}: no advance control; labels follow")
         for item in items:
             if label_of(item):
                 print(f"  {label_of(item)!r}")
-        return False, items
-    target = candidates[-1] if prefer_last else candidates[0]
+        return False
+
+    target = candidates[-1]
     print(f"{name}: tapping {label_of(target)!r}")
     tap(target)
     time.sleep(2.5)
-    return True, items
+    return True
 
 
 def main(argv):
@@ -134,16 +140,14 @@ def main(argv):
         print(f"unknown mode {mode}", file=sys.stderr)
         return 2
 
-    for index in range(1, 19):
-        ok, items = step(f"tour-{index:02d}", fill="Masareef")
-        if not ok:
+    for index in range(1, 26):
+        if not step(f"tour-{index:02d}"):
             break
 
-    # Try to open the budget screen, then the add-transaction sheet.
     root = dump()
     budget = matches(nodes(root), BUDGET)
     if budget:
-        print(f"budget tab: {label_of(budget[0])!r}")
+        print(f"budget: {label_of(budget[0])!r}")
         tap(budget[0])
         time.sleep(2.5)
         root = dump()
@@ -153,7 +157,7 @@ def main(argv):
     root = dump()
     add = matches(nodes(root), ADD)
     if add:
-        print(f"add button: {label_of(add[0])!r}")
+        print(f"add: {label_of(add[0])!r}")
         tap(add[0])
         time.sleep(2.5)
         root = dump()
