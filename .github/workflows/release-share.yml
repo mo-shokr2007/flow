@@ -78,12 +78,20 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -prop persist.sys.locale=ar-EG -prop persist.sys.language=ar -prop persist.sys.country=EG
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
           script: |
             set -x
+            adb root || true
+            sleep 5
+            adb shell setprop persist.sys.locale ar-EG
+            adb shell setprop persist.sys.language ar
+            adb shell setprop persist.sys.country EG
+            adb shell stop
+            adb shell start
+            timeout 240 sh -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done'
+            adb shell getprop persist.sys.locale || true
             adb install -r apk/masareef-universal.apk
             adb shell pm list packages | grep masareef
-            adb shell getprop persist.sys.locale || true
             adb shell am start -W -n com.moshokr.masareef/.MainActivity || true
             sleep 30
             adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true
