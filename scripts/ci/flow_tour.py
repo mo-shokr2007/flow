@@ -101,8 +101,27 @@ def fill_text_fields(items, value):
     return filled
 
 
-def step(name, fill="Masareef"):
+ANR = r"(لا يستجيب|isn't responding|is not responding)"
+ANR_WAIT = r"^(انتظار|Wait)$"
+
+
+def dismiss_anr(items):
+    """Tap Wait on a system ANR dialog so it does not cover the app."""
+    if not matches(items, ANR):
+        return False
+    wait = matches(items, ANR_WAIT)
+    if wait and tap(wait[0]):
+        print("dismissed a system ANR dialog")
+        time.sleep(2.0)
+        return True
+    return False
+
+
+def step(name, fill="Masareef"):, fill="Masareef"):
     root = dump()
+    items = nodes(root)
+    if dismiss_anr(items):
+        root = dump()
     shot(name)
     texts(name, root)
     items = nodes(root)

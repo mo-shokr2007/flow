@@ -95,6 +95,8 @@ jobs:
             adb install -r apk/masareef-universal.apk
             adb shell pm list packages | grep masareef
             adb shell pm clear com.moshokr.masareef || true
+            adb shell settings put global hide_error_dialogs 1 || true
+            adb shell settings put secure immersive_mode_confirmations confirmed || true
             adb shell am start -W -n com.moshokr.masareef/.MainActivity || true
             sleep 30
             adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" || true
