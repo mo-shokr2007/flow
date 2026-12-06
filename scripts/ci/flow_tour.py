@@ -156,7 +156,7 @@ def step(name, fill="Masareef"):
 SETUP_HINT = r"(لنبدأ|بدء جديد|إعداد|Welcome|Get started|Start fresh|Next|التالي)"
 
 
-def wait_for_setup(seconds=36):
+def wait_for_setup(seconds=90):
     for _ in range(max(1, seconds // 3)):
         if on_setup(nodes(dump())):
             return True
@@ -164,24 +164,29 @@ def wait_for_setup(seconds=36):
     return False
 
 
+def launch(args):
+    sh("adb", "shell", *args)
+
+
 def open_setup():
-    """Drive the app to the first-run setup flow even if it landed on home."""
-    sh("adb", "shell", "am", "force-stop", "com.moshokr.masareef")
+    """Get to the first-run setup flow, trying the ways that actually land."""
+    if wait_for_setup(30):
+        return True
+
+    print("clearing app data and launching fresh")
+    launch(("pm", "clear", "com.moshokr.masareef"))
     time.sleep(2.0)
-    sh(
-        "adb",
-        "shell",
-        "am",
-        "start",
-        "-a",
-        "android.intent.action.VIEW",
-        "-d",
-        "flow-mn://setup",
-        "-n",
-        "com.moshokr.masareef/.MainActivity",
-    )
-    time.sleep(5.0)
-    return wait_for_setup()
+    launch(("am", "start", "-n", "com.moshokr.masareef/.MainActivity"))
+    if wait_for_setup(60):
+        return True
+
+    print("opening the setup flow through the app link")
+    launch((
+        "am", "start", "-a", "android.intent.action.VIEW",
+        "-d", "flow-mn://setup",
+        "-n", "com.moshokr.masareef/.MainActivity",
+    ))
+    return wait_for_setup(45)
 
 
 def on_setup(items):
