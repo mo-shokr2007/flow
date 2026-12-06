@@ -18,7 +18,7 @@ class WelcomeSlide extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: .circular(24.0),
                 child: Image.asset(
-                  "assets/images/flow.png",
+                  "assets/images/masareef.png",
                   width: 176.0,
                   height: 176.0,
                 ),

@@ -42,7 +42,7 @@ Future<Uint8List> generatePDFContent({
     rootBundle.load("assets/fonts/NotoSansArabic-Regular.ttf"),
     rootBundle.load("assets/fonts/NotoSansHebrew-Regular.ttf"),
     rootBundle.load("assets/fonts/NotoSans-Regular.ttf"),
-    rootBundle.load("assets/images/flow.png"),
+    rootBundle.load("assets/images/masareef.png"),
   ]);
   final List<pw.Font> fontFallbacks = [
     pw.Font.ttf(loadedAssets[0]),

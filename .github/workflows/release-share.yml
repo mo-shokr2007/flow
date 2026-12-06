@@ -35,17 +35,23 @@ jobs:
           storeFile=$RUNNER_TEMP/keys/release.jks
           EOF
       - run: flutter pub get
-      - name: Build signed release APK
+      - name: Build signed universal APK
         run: flutter build apk --release --no-tree-shake-icons
+      - name: Keep the universal APK aside
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/masareef-universal.apk
+      - name: Build signed per-ABI APKs
+        run: flutter build apk --release --no-tree-shake-icons --split-per-abi
       - name: Artifact facts
         run: |
           ls -la build/app/outputs/flutter-apk/
-          sha256sum build/app/outputs/flutter-apk/app-release.apk
-          du -h build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/*.apk
+          du -h build/app/outputs/flutter-apk/*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: masareef-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: |
+            build/app/outputs/flutter-apk/masareef-universal.apk
+            build/app/outputs/flutter-apk/app-*-release.apk
 
   verify:
     needs: build
@@ -75,7 +81,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -prop persist.sys.locale=ar-EG -prop persist.sys.language=ar -prop persist.sys.country=EG
           script: |
             set -x
-            adb install -r apk/app-release.apk
+            adb install -r apk/masareef-universal.apk
             adb shell pm list packages | grep masareef
             adb shell getprop persist.sys.locale || true
             adb shell am start -W -n com.moshokr.masareef/.MainActivity || true

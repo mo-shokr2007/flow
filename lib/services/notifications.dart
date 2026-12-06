@@ -208,7 +208,7 @@ class NotificationsService {
           categoryIdentifier: "planned-transaction-reminder",
         ),
         linux: LinuxNotificationDetails(
-          icon: AssetsLinuxIcon("assets/images/flow.png"),
+          icon: AssetsLinuxIcon("assets/images/masareef.png"),
           urgency: LinuxNotificationUrgency.normal,
           category: LinuxNotificationCategory.imReceived,
           actions: [
@@ -348,7 +348,7 @@ class NotificationsService {
             categoryIdentifier: "flow-daily-reminder",
           ),
           linux: LinuxNotificationDetails(
-            icon: AssetsLinuxIcon("assets/images/flow.png"),
+            icon: AssetsLinuxIcon("assets/images/masareef.png"),
             urgency: LinuxNotificationUrgency.normal,
             category: LinuxNotificationCategory.imReceived,
             actions: [LinuxNotificationAction(key: "open", label: "Open Flow")],
@@ -391,7 +391,7 @@ class NotificationsService {
             importance: Importance.max,
           ),
           linux: LinuxNotificationDetails(
-            icon: AssetsLinuxIcon("assets/images/flow.png"),
+            icon: AssetsLinuxIcon("assets/images/masareef.png"),
             urgency: LinuxNotificationUrgency.normal,
             category: LinuxNotificationCategory.imReceived,
             actions: [

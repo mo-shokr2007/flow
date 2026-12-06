@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ET
 
 ADVANCE = (
     r"^(التالي|متابعة|تم|إبدأ|ابدأ|تخطي|حسناً|حسنا|موافق|حفظ|إنشاء|اختيار الكل|"
-    r"الكل|تم!|Get started|Next|Continue|Done|Skip|OK|Got it|Save|Create|Start|"
-    r"Select all|Allow)$"
+    r"الكل|Get started|Next|Continue|Done|Skip|OK|Got it|Save|Create|Start|"
+    r"Select all|Allow)"
 )
 BUDGET = r"(الميزانية|الميزانيات|Budget)"
 ADD = r"^(إضافة|أضف|إضافة معاملة|معاملة جديدة|Add|New transaction|Add transaction)$"
